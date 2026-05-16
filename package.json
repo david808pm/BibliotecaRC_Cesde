@@ -1,0 +1,19 @@
+{
+  "name": "biblioteca-crud",
+  "version": "1.0.0",
+  "description": "Full-stack biblioteca application",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix biblo-master\"",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix biblo-master",
+    "build": "npm run build --prefix biblo-master",
+    "preview": "npm run preview --prefix biblo-master"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "mysql": "^2.18.1"
+  }
+}

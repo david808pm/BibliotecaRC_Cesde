@@ -33,6 +33,7 @@ import {
   BookMarked,
   CalendarCheck,
   LogOut,
+  BarChart3,
 } from 'lucide-react'
 
 import { useAuth } from './context/AuthContext'
@@ -45,6 +46,7 @@ import EmployeesPage from './pages/EmployeesPage'
 import BooksPage from './pages/BooksPage'
 import LoansPage from './pages/LoansPage'
 import ReservationsPage from './pages/ReservationsPage'
+import ChartsPage from './pages/ChartsPage'
 
 // ── Routes ─────────────────────────────────────────────
 const rootRoute = createRootRoute({ component: RootLayout })
@@ -109,6 +111,12 @@ const reservationsRoute = createRoute({
   component: ReservationsPage,
 })
 
+const chartsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/charts',
+  component: ChartsPage,
+})
+
 const routeTree = rootRoute.addChildren([
   loginRoute,
   registerRoute,
@@ -118,6 +126,7 @@ const routeTree = rootRoute.addChildren([
   booksRoute,
   loansRoute,
   reservationsRoute,
+  chartsRoute,
 ])
 
 const router = createRouter({ routeTree })
@@ -179,6 +188,7 @@ function RootLayout() {
     { href: '/books', label: 'Libros', icon: <BookOpen className="h-4 w-4" />, adminOnly: true },
     { href: '/loans', label: 'Préstamos', icon: <BookMarked className="h-4 w-4" /> },
     { href: '/reservations', label: 'Reservas', icon: <CalendarCheck className="h-4 w-4" /> },
+    { href: '/charts', label: 'Estadísticas', icon: <BarChart3 className="h-4 w-4" /> },
   ]
 
   const navItems = allNavItems.filter(item => !item.adminOnly || isAdmin)
